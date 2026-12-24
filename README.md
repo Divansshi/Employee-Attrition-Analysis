@@ -20,6 +20,10 @@
   <img src="outputs/figures/overview.png" alt="Bar charts of the share of employees who left, by number of low satisfaction ratings, monthly income, job level and overtime" width="880" />
 </p>
 
+<p align="center">
+  <sub>Share of employees who left. It was highest for people with the lowest pay, at the lowest job level, working overtime or unhappy with several parts of their job. The data is fictional.</sub>
+</p>
+
 ---
 
 ## ✨ What it does
@@ -99,6 +103,10 @@ I tested whether people who left were paid less or rewarded differently from peo
 
 <p align="center">
   <img src="outputs/figures/compensation_charts.png" alt="Box plots of monthly income, daily rate and salary hike for people who left and stayed, and a bar chart of attrition by stock option level" width="800" />
+</p>
+
+<p align="center">
+  <sub>Pay and stock options for people who left (Yes) and stayed (No). Monthly income shows the clearest gap, and the salary hike charts look almost the same.</sub>
 </p>
 
 | Variable | Test | p-value | Effect size |
