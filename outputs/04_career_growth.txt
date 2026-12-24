@@ -1,0 +1,181 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.1
+✔ ggplot2   3.4.4     ✔ tibble    3.2.1
+✔ lubridate 1.9.3     ✔ tidyr     1.3.1
+✔ purrr     1.0.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+Attaching package: ‘gridExtra’
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+=== PART A: Data Loading ===
+Loaded: 1971 rows x 5 columns
+Source: data/employee_attrition_cleaned.csv
+
+Missing values:
+              Attrition                JobLevel          JobInvolvement 
+                      0                       0                       0 
+YearsSinceLastPromotion   TrainingTimesLastYear 
+                      0                       0 
+
+Attrition: No: 1663 | Yes: 308 | Rate: 15.6%
+
+=== PART B: Analysis 3-1: Descriptive ===
+YearsSinceLastPromotion by Attrition:
+  df$Attrition df[[v]].Median df[[v]].Mean df[[v]].SD df[[v]].Min df[[v]].Max
+1           No           1.00         2.30       3.29        0.00       15.00
+2          Yes           1.00         1.95       3.11        0.00       15.00
+
+TrainingTimesLastYear by Attrition:
+  df$Attrition df[[v]].Median df[[v]].Mean df[[v]].SD df[[v]].Min df[[v]].Max
+1           No           3.00         2.80       1.28        0.00        6.00
+2          Yes           2.00         2.59       1.24        0.00        6.00
+
+JobLevel x Attrition:
+               
+                 No Yes
+  Junior (1)    547 170
+  Mid (2)       655  81
+  Senior (3)    250  43
+  Lead (4)      128   9
+  Executive (5)  83   5
+
+JobInvolvement x Attrition:
+           
+              No  Yes
+  Low         73   29
+  Medium     421   86
+  High      1004  168
+  Very High  165   25
+null device 
+          1 
+Saved: career_growth_Analysis1_Descriptive.png
+
+=== PART C: Analysis 3-2: Diagnostic ===
+--- Wilcoxon Rank-Sum Tests ---
+  Variable                     W           p-value    Sig   Direction          Effect (r)
+---------------------------------------------------------------------------------------- 
+  JobLevel                     W=196142    p=0.0000   ***  | Leavers LOWER    | r=0.156 (Small)
+  JobInvolvement               W=232280    p=0.0031   **   | Same median      | r=0.067 (Small)
+  YearsSinceLastPromotion      W=233602    p=0.0108   *    | Same median      | r=0.057 (Small)
+  TrainingTimesLastYear        W=236645    p=0.0258   *    | Leavers LOWER    | r=0.050 (Small)
+
+--- Chi-Square Tests (ordinal distribution x Attrition) ---
+  JobLevel                     X²(4)=62.779  p=0.0000
+  JobInvolvement               X²(3)=15.733  p=0.0013
+null device 
+          1 
+Saved: career_growth_Analysis2_Diagnostic.png
+
+=== PART D: Analysis 3-3: Predictive ===
+Train: 1576 | Test: 395 
+
+LR classification threshold set to: 0.154
+
+--- Logistic Regression ---
+
+Call:
+glm(formula = Attrition ~ ., family = binomial, data = train_data)
+
+Coefficients:
+                        Estimate Std. Error z value Pr(>|z|)    
+(Intercept)              0.40086    0.34435   1.164  0.24437    
+JobLevel                -0.43235    0.08137  -5.313 1.08e-07 ***
+JobInvolvement          -0.29287    0.09640  -3.038  0.00238 ** 
+YearsSinceLastPromotion -0.01067    0.02494  -0.428  0.66876    
+TrainingTimesLastYear   -0.17799    0.05842  -3.047  0.00231 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1355.1  on 1575  degrees of freedom
+Residual deviance: 1301.7  on 1571  degrees of freedom
+AIC: 1311.7
+
+Number of Fisher Scoring iterations: 5
+
+
+Logistic Regression: Accuracy: 57.2%  Kappa: 0.090  AUC: 0.6363
+
+--- Decision Tree (rpart) ---
+
+Classification tree:
+rpart(formula = Attrition ~ ., data = train_data, method = "class", 
+    parms = list(prior = c(No = 0.5, Yes = 0.5)), control = rpart.control(minsplit = 10, 
+        cp = 0.001))
+
+Variables actually used in tree construction:
+[1] JobInvolvement          JobLevel                TrainingTimesLastYear  
+[4] YearsSinceLastPromotion
+
+Root node error: 788/1576 = 0.5
+
+n= 1576 
+
+          CP nsplit rel error  xerror     xstd
+1  0.2067616      0   1.00000 1.08615 0.040728
+2  0.0131669      1   0.79324 0.79324 0.041795
+3  0.0090131      4   0.75374 0.79750 0.039568
+4  0.0063334      6   0.73571 0.78891 0.039068
+5  0.0050368      8   0.72304 0.84762 0.041771
+6  0.0044795     11   0.70663 0.84912 0.041765
+7  0.0038621     12   0.70215 0.85364 0.041414
+8  0.0037509     19   0.67381 0.85666 0.041066
+9  0.0030008     20   0.67006 0.86116 0.041047
+10 0.0030008     21   0.66706 0.85478 0.041242
+11 0.0027970     22   0.66406 0.85775 0.041564
+12 0.0026257     24   0.65847 0.86037 0.041720
+13 0.0026149     31   0.63369 0.84955 0.040926
+14 0.0026149     34   0.62548 0.84955 0.040926
+15 0.0024008     35   0.62287 0.84129 0.040959
+16 0.0023648     41   0.60143 0.82070 0.040526
+17 0.0022722     44   0.59434 0.81920 0.040531
+18 0.0022506     46   0.58979 0.81920 0.040531
+19 0.0022506     47   0.58754 0.82070 0.040526
+20 0.0021291     49   0.58304 0.82145 0.040523
+21 0.0018647     52   0.57665 0.82145 0.040523
+22 0.0017432     54   0.57292 0.80835 0.040054
+23 0.0014896     57   0.56769 0.81358 0.040380
+24 0.0014788     59   0.56472 0.81469 0.040547
+25 0.0013934     61   0.56176 0.81544 0.040544
+26 0.0013074     64   0.55758 0.81469 0.040547
+27 0.0013074     66   0.55496 0.81058 0.040390
+28 0.0011253     68   0.55235 0.81433 0.040377
+29 0.0011253     71   0.54851 0.81845 0.040534
+30 0.0011145     73   0.54626 0.81845 0.040534
+31 0.0010000     74   0.54515 0.82888 0.041509
+
+Decision Tree: Accuracy: 61.5%  Kappa: 0.086  AUC: 0.5813
+
+--- Model Comparison Summary ---
+  Model                     Accuracy     Kappa        AUC
+------------------------------------------------------------ 
+  Logistic Regression       57.2%        0.090        0.6363
+  Decision Tree             61.5%        0.086        0.5813
+Warning message:
+cex and tweak both specified, applying both 
+null device 
+          1 
+null device 
+          1 
+Saved: career_growth_Analysis3_Predictive.png
+
+=== PART E: Analysis 3-4: Prescriptive ===
+null device 
+          1 
+Saved: career_growth_Analysis4_Prescriptive.png
+
+=== All analysis outputs saved ===
+  career_growth_Analysis1_Descriptive.png
+  career_growth_Analysis2_Diagnostic.png
+  career_growth_DecisionTree_Plot.png
+  career_growth_Analysis3_Predictive.png
+  career_growth_Analysis4_Prescriptive.png

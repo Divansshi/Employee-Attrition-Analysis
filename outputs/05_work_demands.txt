@@ -1,0 +1,187 @@
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Loading required package: lattice
+Rows: 1971 Columns: 17
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (8): Attrition, StockOptionLevel, JobSatisfaction, EnvironmentSatisfacti...
+dbl (9): MonthlyIncome, DailyRate, PercentSalaryHike, DistanceFromHome, Year...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Adding missing grouping variables: `DistanceBand`
+Adding missing grouping variables: `YearsWithCurrManager`
+Adding missing grouping variables: `NumCompaniesWorked`
+Warning message:
+In ifelse(combined$Variable %in% c("YearsWithCurrManager", "NumCompaniesWorked"),  :
+  NAs introduced by coercion
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  table(df$OverTime, df$Attrition)
+X-squared = 58.674, df = 1, p-value = 1.861e-14
+
+     
+       Yes   No
+  Yes  145  422
+  No   163 1241
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  attrition_yes$DistanceFromHome and attrition_no$DistanceFromHome
+W = 274560, p-value = 0.0435
+alternative hypothesis: true location shift is not equal to 0
+
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  attrition_yes$YearsWithCurrManager and attrition_no$YearsWithCurrManager
+W = 207496, p-value = 8.347e-08
+alternative hypothesis: true location shift is not equal to 0
+
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  attrition_yes$NumCompaniesWorked and attrition_no$NumCompaniesWorked
+W = 263556, p-value = 0.4049
+alternative hypothesis: true location shift is not equal to 0
+
+                    Variable W_Statistic P_Value Significant
+1         Distance From Home    274559.5  0.0435         Yes
+2 Years With Current Manager    207495.5 < 0.001         Yes
+3    No. of Companies Worked    263556.0  0.4049          No
+
+Attaching package: ‘rstatix’
+
+The following object is masked from ‘package:stats’:
+
+    filter
+
+                    Variable           Test Effect_Size Magnitude
+1                   OverTime     Chi-Square      0.1725    Medium
+2         Distance From Home Mann-Whitney U      0.0455     small
+3 Years With Current Manager Mann-Whitney U      0.1207     small
+4    No. of Companies Worked Mann-Whitney U      0.0188     small
+Loading required package: recipes
+
+Attaching package: ‘recipes’
+
+The following object is masked from ‘package:stats’:
+
+    step
+
+Type 'citation("pROC")' for a citation.
+
+Attaching package: ‘pROC’
+
+The following objects are masked from ‘package:stats’:
+
+    cov, smooth, var
+
+
+Call:
+NULL
+
+Coefficients:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)          -0.882763   0.122650  -7.197 6.14e-13 ***
+OverTimeNo            0.904611   0.097520   9.276  < 2e-16 ***
+DistanceFromHome     -0.011255   0.005329  -2.112   0.0347 *  
+YearsWithCurrManager  0.111607   0.013496   8.270  < 2e-16 ***
+NumCompaniesWorked   -0.001647   0.017361  -0.095   0.9244    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 3230.1  on 2329  degrees of freedom
+Residual deviance: 3057.4  on 2325  degrees of freedom
+AIC: 3067.4
+
+Number of Fisher Scoring iterations: 4
+
+Confusion Matrix and Statistics
+
+          Reference
+Prediction Yes  No
+       Yes  56 165
+       No   36 333
+                                          
+               Accuracy : 0.6593          
+                 95% CI : (0.6195, 0.6975)
+    No Information Rate : 0.8441          
+    P-Value [Acc > NIR] : 1               
+                                          
+                  Kappa : 0.1765          
+                                          
+ Mcnemar's Test P-Value : <2e-16          
+                                          
+            Sensitivity : 0.60870         
+            Specificity : 0.66867         
+         Pos Pred Value : 0.25339         
+         Neg Pred Value : 0.90244         
+             Prevalence : 0.15593         
+         Detection Rate : 0.09492         
+   Detection Prevalence : 0.37458         
+      Balanced Accuracy : 0.63869         
+                                          
+       'Positive' Class : Yes             
+                                          
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+randomForest 4.7-1.1
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+Confusion Matrix and Statistics
+
+          Reference
+Prediction Yes  No
+       Yes  14  41
+       No   78 457
+                                        
+               Accuracy : 0.7983        
+                 95% CI : (0.7636, 0.83)
+    No Information Rate : 0.8441        
+    P-Value [Acc > NIR] : 0.9987398     
+                                        
+                  Kappa : 0.0835        
+                                        
+ Mcnemar's Test P-Value : 0.0009665     
+                                        
+            Sensitivity : 0.15217       
+            Specificity : 0.91767       
+         Pos Pred Value : 0.25455       
+         Neg Pred Value : 0.85421       
+             Prevalence : 0.15593       
+         Detection Rate : 0.02373       
+   Detection Prevalence : 0.09322       
+      Balanced Accuracy : 0.53492       
+                                        
+       'Positive' Class : Yes           
+                                        
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+                Model Accuracy  Kappa    AUC
+1 Logistic Regression   0.6593 0.1765 0.6570
+2       Random Forest   0.7983 0.0835 0.5998
+null device 
+          1 

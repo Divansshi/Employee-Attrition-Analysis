@@ -1,0 +1,239 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.1
+✔ ggplot2   3.4.4     ✔ tibble    3.2.1
+✔ lubridate 1.9.3     ✔ tidyr     1.3.1
+✔ purrr     1.0.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: survival
+
+Attaching package: ‘rstatix’
+
+The following objects are masked from ‘package:coin’:
+
+    chisq_test, friedman_test, kruskal_test, sign_test, wilcox_test
+
+The following object is masked from ‘package:stats’:
+
+    filter
+
+
+Attaching package: ‘gridExtra’
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+Loading required package: lattice
+
+Attaching package: ‘caret’
+
+The following object is masked from ‘package:survival’:
+
+    cluster
+
+The following object is masked from ‘package:purrr’:
+
+    lift
+
+Type 'citation("pROC")' for a citation.
+
+Attaching package: ‘pROC’
+
+The following objects are masked from ‘package:stats’:
+
+    cov, smooth, var
+
+Loading cleaned dataset...
+Dataset dimensions: 1971 rows x 17 columns
+
+Attrition distribution:
+
+  No  Yes 
+1663  308 
+Attrition rate: 15.6%
+
+Left: 308 employees | Stayed: 1663 employees
+
+
+============================================================================
+DESCRIPTIVE STATISTICS
+============================================================================
+
+Variable: MonthlyIncome
+  Left        n=308    mean=5323.13     median=3911.50     sd=4187.89   
+  Stayed      n=1663   mean=6844.40     median=5171.00     sd=4770.52   
+
+Variable: DailyRate
+  Left        n=308    mean=749.60      median=685.00      sd=397.85    
+  Stayed      n=1663   mean=801.61      median=802.00      sd=404.12    
+
+Variable: PercentSalaryHike
+  Left        n=308    mean=15.18       median=14.00       sd=3.71      
+  Stayed      n=1663   mean=15.21       median=14.00       sd=3.59      
+
+Variable: StockOptionLevel
+  Left:
+
+  None    Low Medium   High   <NA> 
+   177     91     16     24      0 
+  Stayed:
+
+  None    Low Medium   High   <NA> 
+   650    732    197     84      0 
+
+
+============================================================================
+ASSUMPTION CHECK: NORMALITY: SHAPIRO-WILK TEST
+============================================================================
+
+Variable: MonthlyIncome
+  Left  : W=0.7884, p=0.000000  NOT normal
+  Stayed: W=0.8207, p=0.000000  NOT normal
+
+Variable: DailyRate
+  Left  : W=0.9570, p=0.000010  NOT normal
+  Stayed: W=0.9551, p=0.000006  NOT normal
+
+Variable: PercentSalaryHike
+  Left  : W=0.8994, p=0.000000  NOT normal
+  Stayed: W=0.8934, p=0.000000  NOT normal
+
+Interpretation: If p < 0.05 for either group, normality assumption is violated.
+Non-parametric test (Mann-Whitney U) will be used for continuous variables.
+
+
+============================================================================
+INFERENTIAL STATISTICS
+============================================================================
+
+--- Mann-Whitney U Test (Wilcoxon Rank-Sum) ---
+
+Variable: MonthlyIncome
+  W statistic = 195151.00
+  p-value     = 0.000000  SIGNIFICANT (reject H0)
+  Cohen's d   = 0.3389  [small effect]
+
+Variable: DailyRate
+  W statistic = 236921.50
+  p-value     = 0.036567  SIGNIFICANT (reject H0)
+  Cohen's d   = 0.1297  [negligible effect]
+
+Variable: PercentSalaryHike
+  W statistic = 252213.00
+  p-value     = 0.669787  Not significant (fail to reject H0)
+  Cohen's d   = 0.0091  [negligible effect]
+
+--- Chi-Square Test of Independence (StockOptionLevel) ---
+
+Contingency Table:
+        
+          No Yes
+  None   650 177
+  Low    732  91
+  Medium 197  16
+  High    84  24
+
+Row percentages (% within each Stock Option Level):
+        
+            No   Yes
+  None   78.60 21.40
+  Low    88.94 11.06
+  Medium 92.49  7.51
+  High   77.78 22.22
+
+Chi-square = 48.1620
+df         = 3
+p-value    = 0.000000  SIGNIFICANT (reject H0)
+Cramér's V = 0.1563  [small effect]
+
+
+
+============================================================================
+RESULTS SUMMARY: OBJECTIVE 2: COMPENSATION & FINANCIAL REWARDS
+============================================================================
+
+  Variable                   Test          Statistic   p-value     Decision
+  ------------------------   ----------    ---------   ---------   --------
+  MonthlyIncome              Mann-Whitney U  W=195151.00  0.000000    Reject H0
+  DailyRate                  Mann-Whitney U  W=236921.50  0.036567    Reject H0
+  PercentSalaryHike          Mann-Whitney U  W=252213.00  0.669787    Fail to reject
+  StockOptionLevel           Chi-Square    X2=48.1620  0.000000    Reject H0
+
+H0 rejected for    : MonthlyIncome, DailyRate, StockOptionLevel 
+H0 not rejected for: PercentSalaryHike 
+Results summary table saved: outputs/figures/compensation_results_table.png
+
+
+Generating visualisations...
+Plot saved: outputs/figures/compensation_charts.png
+Training set: 1381 rows | Test set: 590 rows
+
+
+Call:
+glm(formula = Attrition ~ MonthlyIncome + DailyRate + PercentSalaryHike + 
+    StockOptionLevel, family = binomial(link = "logit"), data = train_data)
+
+Coefficients:
+                         Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -3.784e-01  3.756e-01  -1.007 0.313752    
+MonthlyIncome          -8.639e-05  1.981e-05  -4.362 1.29e-05 ***
+DailyRate              -4.676e-04  1.906e-04  -2.453 0.014153 *  
+PercentSalaryHike      -2.222e-03  2.098e-02  -0.106 0.915676    
+StockOptionLevelLow    -8.252e-01  1.694e-01  -4.870 1.12e-06 ***
+StockOptionLevelMedium -1.278e+00  3.453e-01  -3.703 0.000213 ***
+StockOptionLevelHigh    2.870e-02  2.970e-01   0.097 0.923020    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1197.8  on 1380  degrees of freedom
+Residual deviance: 1130.5  on 1374  degrees of freedom
+AIC: 1144.5
+
+Number of Fisher Scoring iterations: 5
+
+
+Odds ratios:
+           (Intercept)          MonthlyIncome              DailyRate 
+                0.6850                 0.9999                 0.9995 
+     PercentSalaryHike    StockOptionLevelLow StockOptionLevelMedium 
+                0.9978                 0.4381                 0.2785 
+  StockOptionLevelHigh 
+                1.0291 
+Confusion Matrix and Statistics
+
+          Reference
+Prediction  No Yes
+       No  498  92
+       Yes   0   0
+                                          
+               Accuracy : 0.8441          
+                 95% CI : (0.8122, 0.8724)
+    No Information Rate : 0.8441          
+    P-Value [Acc > NIR] : 0.5278          
+                                          
+                  Kappa : 0               
+                                          
+ Mcnemar's Test P-Value : <2e-16          
+                                          
+            Sensitivity : 0.0000          
+            Specificity : 1.0000          
+         Pos Pred Value :    NaN          
+         Neg Pred Value : 0.8441          
+             Prevalence : 0.1559          
+         Detection Rate : 0.0000          
+   Detection Prevalence : 0.0000          
+      Balanced Accuracy : 0.5000          
+                                          
+       'Positive' Class : Yes             
+                                          
+AUC = 0.6288
+
+============================================================================
+OBJECTIVE 2 COMPLETE
+============================================================================

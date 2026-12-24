@@ -1,0 +1,9 @@
+# The dataset stays off GitHub, see data/README.md
+data/*.csv
+# Prints sample rows from the dataset
+outputs/01_data_cleaning.txt
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+.DS_Store

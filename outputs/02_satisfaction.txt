@@ -1,0 +1,342 @@
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+randomForest 4.7-1.1
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+'data.frame':	1971 obs. of  17 variables:
+ $ Attrition               : chr  "Yes" "No" "Yes" "No" ...
+ $ MonthlyIncome           : int  5993 5130 2090 2909 3468 3068 2670 2693 9526 5237 ...
+ $ DailyRate               : int  1102 279 1373 1392 591 1005 1324 1358 216 1299 ...
+ $ PercentSalaryHike       : int  18 23 15 11 12 13 20 22 21 13 ...
+ $ StockOptionLevel        : chr  "None" "Low" "None" "None" ...
+ $ JobSatisfaction         : chr  "Very High" "Medium" "High" "High" ...
+ $ EnvironmentSatisfaction : chr  "Medium" "High" "Very High" "Very High" ...
+ $ RelationshipSatisfaction: chr  "Low" "Very High" "Medium" "High" ...
+ $ WorkLifeBalance         : chr  "Low" "High" "High" "High" ...
+ $ DistanceFromHome        : int  1 8 2 3 13 2 3 24 23 27 ...
+ $ OverTime                : chr  "Yes" "No" "No" "Yes" ...
+ $ YearsWithCurrManager    : int  5 7 0 0 2 6 0 0 8 7 ...
+ $ NumCompaniesWorked      : int  8 1 6 1 9 0 4 1 0 6 ...
+ $ JobInvolvement          : chr  "High" "Medium" "Medium" "High" ...
+ $ JobLevel                : int  2 2 1 1 1 1 1 1 3 2 ...
+ $ YearsSinceLastPromotion : int  0 1 0 3 2 3 0 0 1 7 ...
+ $ TrainingTimesLastYear   : int  0 3 3 3 3 2 3 2 2 3 ...
+  Attrition         MonthlyIncome     DailyRate      PercentSalaryHike
+ Length:1971        Min.   : 1009   Min.   : 102.0   Min.   :11.0     
+ Class :character   1st Qu.: 3038   1st Qu.: 458.0   1st Qu.:12.0     
+ Mode  :character   Median : 4998   Median : 793.0   Median :14.0     
+                    Mean   : 6607   Mean   : 793.5   Mean   :15.2     
+                    3rd Qu.: 8628   3rd Qu.:1147.0   3rd Qu.:18.0     
+                    Max.   :19999   Max.   :1499.0   Max.   :25.0     
+ StockOptionLevel   JobSatisfaction    EnvironmentSatisfaction
+ Length:1971        Length:1971        Length:1971            
+ Class :character   Class :character   Class :character       
+ Mode  :character   Mode  :character   Mode  :character       
+                                                              
+                                                              
+                                                              
+ RelationshipSatisfaction WorkLifeBalance    DistanceFromHome
+ Length:1971              Length:1971        Min.   : 1.00   
+ Class :character         Class :character   1st Qu.: 2.00   
+ Mode  :character         Mode  :character   Median : 7.00   
+                                             Mean   : 9.14   
+                                             3rd Qu.:14.00   
+                                             Max.   :29.00   
+   OverTime         YearsWithCurrManager NumCompaniesWorked JobInvolvement    
+ Length:1971        Min.   : 0.000       Min.   :0.00       Length:1971       
+ Class :character   1st Qu.: 2.000       1st Qu.:1.00       Class :character  
+ Mode  :character   Median : 3.000       Median :2.00       Mode  :character  
+                    Mean   : 4.154       Mean   :2.66                         
+                    3rd Qu.: 7.000       3rd Qu.:4.00                         
+                    Max.   :17.000       Max.   :9.00                         
+    JobLevel     YearsSinceLastPromotion TrainingTimesLastYear
+ Min.   :1.000   Min.   : 0.000          Min.   :0.000        
+ 1st Qu.:1.000   1st Qu.: 0.000          1st Qu.:2.000        
+ Median :2.000   Median : 1.000          Median :3.000        
+ Mean   :2.058   Mean   : 2.242          Mean   :2.769        
+ 3rd Qu.:3.000   3rd Qu.: 3.000          3rd Qu.:3.000        
+ Max.   :5.000   Max.   :15.000          Max.   :6.000        
+               Attrition            MonthlyIncome                DailyRate 
+                       0                        0                        0 
+       PercentSalaryHike         StockOptionLevel          JobSatisfaction 
+                       0                        0                        0 
+ EnvironmentSatisfaction RelationshipSatisfaction          WorkLifeBalance 
+                       0                        0                        0 
+        DistanceFromHome                 OverTime     YearsWithCurrManager 
+                       0                        0                        0 
+      NumCompaniesWorked           JobInvolvement                 JobLevel 
+                       0                        0                        0 
+ YearsSinceLastPromotion    TrainingTimesLastYear 
+                       0                        0 
+[1] 0
+ JobSatisfaction    EnvironmentSatisfaction RelationshipSatisfaction
+ Length:1971        Length:1971             Length:1971             
+ Class :character   Class :character        Class :character        
+ Mode  :character   Mode  :character        Mode  :character        
+ WorkLifeBalance   
+ Length:1971       
+ Class :character  
+ Mode  :character  
+                  Dimension     Mean        SD
+1          Job Satisfaction 2.718417 1.1016189
+2  Environment Satisfaction 2.732116 1.0932551
+3 Relationship Satisfaction 2.708270 1.0798701
+4         Work-Life Balance 2.781329 0.7026971
+
+  No  Yes 
+1663  308 
+
+      No      Yes 
+84.37341 15.62659 
+
+     High       Low    Medium Very High 
+      603       393       372       603 
+
+     High       Low    Medium Very High 
+      597       374       390       610 
+
+     High       Low    Medium Very High 
+      613       369       413       576 
+
+     High       Low    Medium Very High 
+     1204       100       449       218 
+
+Call:
+glm(formula = AttritionBinary ~ JobSatScore + EnvSatScore + RelSatScore + 
+    WlbScore, family = binomial, data = analysis_data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  0.19667    0.35331   0.557 0.577771    
+JobSatScore -0.17836    0.05617  -3.176 0.001495 ** 
+EnvSatScore -0.21962    0.05647  -3.889 0.000101 ***
+RelSatScore -0.04647    0.05759  -0.807 0.419660    
+WlbScore    -0.25773    0.08664  -2.975 0.002932 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1708.6  on 1970  degrees of freedom
+Residual deviance: 1674.3  on 1966  degrees of freedom
+AIC: 1684.3
+
+Number of Fisher Scoring iterations: 4
+
+Waiting for profiling to be done...
+            OddsRatio     2.5 %    97.5 %
+(Intercept) 1.2173382 0.6071264 2.4278740
+JobSatScore 0.8366430 0.7493768 0.9340754
+EnvSatScore 0.8028203 0.7185779 0.8967645
+RelSatScore 0.9545890 0.8529158 1.0690838
+WlbScore    0.7728042 0.6524352 0.9164914
+                  Dimension OddsRatio   LowerCI   UpperCI
+1          Job Satisfaction 0.8366430 0.7493768 0.9340754
+2  Environment Satisfaction 0.8028203 0.7185779 0.8967645
+3 Relationship Satisfaction 0.9545890 0.8529158 1.0690838
+4         Work-Life Balance 0.7728042 0.6524352 0.9164914
+                  Dimension OddsRatio   LowerCI   UpperCI ReductionPercent
+1         Work-Life Balance 0.7728042 0.6524352 0.9164914        22.719584
+2  Environment Satisfaction 0.8028203 0.7185779 0.8967645        19.717965
+3          Job Satisfaction 0.8366430 0.7493768 0.9340754        16.335699
+4 Relationship Satisfaction 0.9545890 0.8529158 1.0690838         4.541095
+  Significant
+1         Yes
+2         Yes
+3         Yes
+4          No
+      SatisfactionDimension      P_Value Significant
+1          Job Satisfaction 0.0021610372         Yes
+2  Environment Satisfaction 0.0002448251         Yes
+3 Relationship Satisfaction 0.4423212388          No
+4         Work-Life Balance 0.0101771326         Yes
+# A tibble: 8 × 4
+  Attrition SatisfactionDimension     MeanScore MedianScore
+  <chr>     <chr>                         <dbl>       <dbl>
+1 No        Environment Satisfaction       2.77           3
+2 No        Job Satisfaction               2.75           3
+3 No        Relationship Satisfaction      2.72           3
+4 No        Work-Life Balance              2.80           3
+5 Yes       Environment Satisfaction       2.51           3
+6 Yes       Job Satisfaction               2.54           3
+7 Yes       Relationship Satisfaction      2.66           3
+8 Yes       Work-Life Balance              2.67           3
+# A tibble: 4 × 4
+  SatisfactionDimension        No   Yes SatisfactionGap
+  <chr>                     <dbl> <dbl>           <dbl>
+1 Environment Satisfaction   2.77  2.51          0.264 
+2 Job Satisfaction           2.75  2.54          0.213 
+3 Work-Life Balance          2.80  2.67          0.129 
+4 Relationship Satisfaction  2.72  2.66          0.0583
+# A tibble: 14 × 4
+   LowCombination                     TotalEmployees EmployeesLeft AttritionRate
+   <chr>                                       <int>         <dbl>         <dbl>
+ 1 Job Low + Environment Low + Work-…              5             3          60  
+ 2 Environment Low + Relationship Lo…              5             2          40  
+ 3 Job Low + Work-Life Balance Low                10             4          40  
+ 4 Environment Low + Work-Life Balan…             12             4          33.3
+ 5 Job Low + Environment Low                      44            14          31.8
+ 6 Job Low + Environment Low + Relat…             19             6          31.6
+ 7 Relationship Low + Work-Life Bala…             12             3          25  
+ 8 Work-Life Balance Low                          52            11          21.2
+ 9 Environment Low                               238            46          19.3
+10 Environment Low + Relationship Low             50             9          18  
+11 Job Low + Relationship Low                     50             9          18  
+12 Job Low                                       261            43          16.5
+13 Relationship Low                              229            36          15.7
+14 No Low Satisfaction                           980           116          11.8
+
+The low satisfaction combination with the highest attrition rate is:
+ Job Low + Environment Low + Work-Life Balance Low 
+
+Call:
+glm(formula = AttritionBinary ~ LowJobSat + LowEnvSat + LowRelSat + 
+    LowWLB, family = binomial, data = analysis_data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -2.01514    0.08938 -22.545  < 2e-16 ***
+LowJobSat    0.45528    0.14545   3.130 0.001747 ** 
+LowEnvSat    0.59252    0.14431   4.106 4.03e-05 ***
+LowRelSat    0.20774    0.15403   1.349 0.177436    
+LowWLB       0.83158    0.23268   3.574 0.000352 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1708.6  on 1970  degrees of freedom
+Residual deviance: 1669.6  on 1966  degrees of freedom
+AIC: 1679.6
+
+Number of Fisher Scoring iterations: 4
+
+# A tibble: 4 × 8
+  term      estimate std.error statistic   p.value conf.low conf.high Dimension 
+  <chr>        <dbl>     <dbl>     <dbl>     <dbl>    <dbl>     <dbl> <chr>     
+1 LowWLB        2.30     0.233      3.57 0.000352     1.44       3.59 Low Work-…
+2 LowEnvSat     1.81     0.144      4.11 0.0000403    1.36       2.39 Low Envir…
+3 LowJobSat     1.58     0.145      3.13 0.00175      1.18       2.09 Low Job S…
+4 LowRelSat     1.23     0.154      1.35 0.177        0.905      1.66 Low Relat…
+
+Call:
+ randomForest(formula = AttritionFactor ~ LowJobSat + LowEnvSat +      LowRelSat + LowWLB, data = train_data, ntree = 500, importance = TRUE) 
+               Type of random forest: classification
+                     Number of trees: 500
+No. of variables tried at each split: 2
+
+        OOB estimate of  error rate: 15.3%
+Confusion matrix:
+     0 1  class.error
+0 1165 1 0.0008576329
+1  210 3 0.9859154930
+      Predicted
+Actual   0   1
+     0 496   1
+     1  95   0
+[1] 0.8378378
+                  0         1 MeanDecreaseAccuracy MeanDecreaseGini
+LowJobSat  2.248128  6.152905             5.561256         3.123942
+LowEnvSat -4.736093  3.118772            -1.957536         4.275625
+LowRelSat -6.148767 -7.239893            -9.024251         1.897349
+LowWLB     2.139369 11.526896             8.612356         6.105453
+# A tibble: 14 × 4
+   LowCombination                     TotalEmployees EmployeesLeft AttritionRate
+   <chr>                                       <int>         <dbl>         <dbl>
+ 1 Job Low + Environment Low + Work-…              5             3          60  
+ 2 Environment Low + Relationship Lo…              5             2          40  
+ 3 Job Low + Work-Life Balance Low                10             4          40  
+ 4 Environment Low + Work-Life Balan…             12             4          33.3
+ 5 Job Low + Environment Low                      44            14          31.8
+ 6 Job Low + Environment Low + Relat…             19             6          31.6
+ 7 Relationship Low + Work-Life Bala…             12             3          25  
+ 8 Work-Life Balance Low                          52            11          21.2
+ 9 Environment Low                               238            46          19.3
+10 Environment Low + Relationship Low             50             9          18  
+11 Job Low + Relationship Low                     50             9          18  
+12 Job Low                                       261            43          16.5
+13 Relationship Low                              229            36          15.7
+14 No Low Satisfaction                           980           116          11.8
+# A tibble: 14 × 6
+   LowCombination     TotalEmployees EmployeesLeft AttritionRate RiskLevel Label
+   <chr>                       <int>         <dbl>         <dbl> <chr>     <chr>
+ 1 Job Low + Environ…              5             3          60   Very Hig… "60%…
+ 2 Job Low + Work-Li…             10             4          40   High Risk "40%…
+ 3 Environment Low +…              5             2          40   High Risk "40%…
+ 4 Environment Low +…             12             4          33.3 High Risk "33.…
+ 5 Job Low + Environ…             44            14          31.8 High Risk "31.…
+ 6 Job Low + Environ…             19             6          31.6 High Risk "31.…
+ 7 Relationship Low …             12             3          25   Moderate… "25%…
+ 8 Work-Life Balance…             52            11          21.2 Moderate… "21.…
+ 9 Environment Low               238            46          19.3 Low Risk  "19.…
+10 Environment Low +…             50             9          18   Low Risk  "18%…
+11 Job Low + Relatio…             50             9          18   Low Risk  "18%…
+12 Job Low                       261            43          16.5 Low Risk  "16.…
+13 Relationship Low              229            36          15.7 Low Risk  "15.…
+14 No Low Satisfacti…            980           116          11.8 Low Risk  "11.…
+# A tibble: 5 × 4
+  LowSatisfactionGroup       TotalEmployees EmployeesLeft AttritionRate
+  <chr>                               <int>         <dbl>         <dbl>
+1 Low in All Four Dimensions              1             1         100  
+2 Low in Three Dimensions                32            12          37.5
+3 Low in Two Dimensions                 178            43          24.2
+4 Low in One Dimension                  780           136          17.4
+5 No Low Satisfaction                   980           116          11.8
+                            
+                              No Yes
+  Low in All Four Dimensions   0   1
+  Low in One Dimension       644 136
+Warning message:
+In chisq.test(comparison_table) :
+  Chi-squared approximation may be incorrect
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  comparison_table
+X-squared = 0.7293, df = 1, p-value = 0.3931
+
+Warning message:
+In prop.test(x = employees_left$EmployeesLeft, n = employees_left$TotalEmployees) :
+  Chi-squared approximation may be incorrect
+
+	2-sample test for equality of proportions with continuity correction
+
+data:  employees_left$EmployeesLeft out of employees_left$TotalEmployees
+X-squared = 0.7293, df = 1, p-value = 0.3931
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.2983732 1.0000000
+sample estimates:
+  prop 1   prop 2 
+1.000000 0.174359 
+
+# A tibble: 5 × 6
+  LowSatisfactionGroup       TotalEmployees EmployeesLeft AttritionRate
+  <chr>                               <int>         <dbl>         <dbl>
+1 No Low Satisfaction                   980           116          11.8
+2 Low in One Dimension                  780           136          17.4
+3 Low in Two Dimensions                 178            43          24.2
+4 Low in Three Dimensions                32            12          37.5
+5 Low in All Four Dimensions              1             1         100  
+# ℹ 2 more variables: LowSatisfactionOrder <dbl>, RiskIndex <dbl>
+null device 
+          1 
